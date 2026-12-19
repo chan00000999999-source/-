@@ -404,7 +404,7 @@ function teamHUD(){TM.innerHTML=peerList().map(p=>{const q=p.presence,h=Math.max
 function fillTB(){const rows=NET.on?peerList().map(p=>[p.presence.n,ns[p.peer]]):[[nick,ns[myId()]]];TB.innerHTML='<div style="color:#ffd23f;margin-bottom:6px">SCOREBOARD</div><table style="width:100%;border-collapse:collapse"><tr style="color:#7cfc00"><td>닉네임</td><td>처치</td><td>피해량</td></tr>'+rows.map(r=>`<tr><td>${esc(r[0])}</td><td>${(r[1]||{}).k|0}</td><td>${Math.round((r[1]||{}).d||0)}</td></tr>`).join('')+'</table>'}
 function showTB(v){TB.style.display=v&&(state==='play'||state==='pause'||state==='perk')?'block':'none';if(v)fillTB()}
 /* rooms: public WebSocket backend (players need no accounts) */
-const WS_SERVER_URL = 'wss://dum4.onrender.onrender.com';
+const WS_SERVER_URL = 'wss://dum4.onrender.com';
 let ROOM_SOCKET=null;
 function connectRoom(mode,code,el){
   return new Promise((resolve,reject)=>{
